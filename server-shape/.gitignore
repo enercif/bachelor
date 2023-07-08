@@ -2,6 +2,5 @@
 shap_e_model_cache
 shap_e.egg-info
 dispatch
-.env
 *.obj
 __pycache__
