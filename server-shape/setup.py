@@ -20,10 +20,14 @@ setup(
     install_requires=[
         "flask",
         "python-dotenv",
+        "PyYAML",
+        "torch==2.0.1+cu118",
+        "torchaudio==2.0.2+cu118",
+        "torchvision==0.15.2+cu118",
+        "ipywidgets",
         "bpy",
         "filelock",
         "Pillow",
-        "torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118"
         "fire",
         "humanize",
         "requests",

@@ -3,4 +3,5 @@ shap_e_model_cache
 shap_e.egg-info
 dispatch
 .env
-blenderObj.obj
+*.obj
+__pycache__
