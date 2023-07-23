@@ -13,17 +13,13 @@ def imagine(prompt):
     model = load_model('text300M', device=device)
     diffusion = diffusion_from_config(load_config('diffusion'))
 
-    # Configure Shap-e
-    batch_size = 1
-    guidance_scale = 15.0
-
     # Create Latent
     latents = sample_latents(
-        batch_size=batch_size,
+        batch_size=1,
         model=model,
         diffusion=diffusion,
-        guidance_scale=guidance_scale,
-        model_kwargs=dict(texts=[prompt] * batch_size),
+        guidance_scale=20,
+        model_kwargs=dict(texts=[prompt]),
         progress=True,
         clip_denoised=True,
         use_fp16=True,

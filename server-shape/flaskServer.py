@@ -1,14 +1,16 @@
-from flask import Flask, send_file
+from flask import Flask, send_file, request
 from zipfile import ZipFile
 from io import BytesIO
 import shapeScript
 import os
 
+
 app = Flask(__name__)
 
 
-@app.route("/imagine/<prompt>", methods=['GET'])
-def start(prompt):
+@app.route("/imagine", methods=['POST'])
+def generate():
+    prompt = request.json.get("prompt")
     shapeScript.imagine(prompt)
 
     stream = BytesIO()
