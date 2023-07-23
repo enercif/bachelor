@@ -1,23 +1,25 @@
 //TODO: Add Errors for: -MacOS Server down, -Windows Server Down
 import Foundation
 
+/// Class that handles Server Communication
 @MainActor class APIManager: ObservableObject {
-
+    
+    let processInfoEnv = ProcessInfo.processInfo.environment
     @Published var prompt: String = ""
     @Published var name: String = ""
-    @Published var scale: Int = 20
 
-    ///Request USDZ from Server
-    func getModel(){
+    /// Request USDZ from Shap-E Server
+    /// - Returns: USDZ Model
+    func getShapE(){
         let path = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.appendingPathComponent("\(name).usdz")
 
         guard var urlRequest = createURLRequest(path: "shape", method: "POST")
         else {
-            print("DEBUG: Error with urlRequest")
+            print("DEBUG: Error with the URL Rquest")
             return
         }
 
-        let parameter:[String: Any] = ["prompt": prompt, "name": name, "scale": scale]
+        let parameter:[String: Any] = ["prompt": prompt, "name": name]
         do {
             urlRequest.httpBody = try JSONSerialization.data(withJSONObject: parameter, options: .prettyPrinted)
         } catch let error {
@@ -44,18 +46,24 @@ import Foundation
     ///     - method: HTTP Method for URLRequest
     /// -   Returns: Created URLRequest or nil
     func createURLRequest(path: String, method: String) -> URLRequest?{
-        print("DEBUG: Creating URL with IP: \(String(describing: ProcessInfo.processInfo.environment["SERVER_IP"]!)), PORT: \(String(describing: ProcessInfo.processInfo.environment["SERVER_PORT"]!))")
-
-        guard let url = URL(string: "\(String(describing: ProcessInfo.processInfo.environment["SERVER_IP"]!)):\(String(describing: ProcessInfo.processInfo.environment["SERVER_PORT"]!))/shape")
+        
+        guard let url = URL(string: "http://\(String(describing: processInfoEnv["SERVER_IP"]!)):\(String(describing: processInfoEnv["SERVER_PORT"]!))/\(path)")
         else {
             print("DEBUG: Invalid URL")
             return nil
         }
+        print("DEBUG: Created URL: \(url)")
 
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = "\(method)"
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         return urlRequest
+    }
+    
+    /// Sets the Inputs(name, prompt) back to an empty String
+    func resetInputs(){
+        name = ""
+        prompt = ""
     }
 }

@@ -1,10 +1,3 @@
-//
-//  AppDelegate.swift
-//  bachelorarbeit
-//
-//  Created by Enis Erdem Ciftci on 21.07.23.
-//
-
 import UIKit
 import SwiftUI
 

@@ -12,6 +12,9 @@
 		8C002E182A69FB8B00A795D8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C002E172A69FB8B00A795D8 /* Assets.xcassets */; };
 		8C002E1B2A69FB8B00A795D8 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C002E1A2A69FB8B00A795D8 /* Preview Assets.xcassets */; };
 		8C002E222A69FBB900A795D8 /* APIManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C002E212A69FBB900A795D8 /* APIManager.swift */; };
+		8C28E0892A6B689A00947EA1 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E0882A6B689A00947EA1 /* SidebarView.swift */; };
+		8C28E08D2A6C746200947EA1 /* NavigationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E08C2A6C746200947EA1 /* NavigationModel.swift */; };
+		8C28E0902A6DBF0300947EA1 /* GenerativeAIButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E08F2A6DBF0300947EA1 /* GenerativeAIButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -21,6 +24,9 @@
 		8C002E172A69FB8B00A795D8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8C002E1A2A69FB8B00A795D8 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		8C002E212A69FBB900A795D8 /* APIManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIManager.swift; sourceTree = "<group>"; };
+		8C28E0882A6B689A00947EA1 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		8C28E08C2A6C746200947EA1 /* NavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationModel.swift; sourceTree = "<group>"; };
+		8C28E08F2A6DBF0300947EA1 /* GenerativeAIButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerativeAIButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,10 +70,37 @@
 				8C002E192A69FB8B00A795D8 /* Preview */,
 				8C002E172A69FB8B00A795D8 /* Assets.xcassets */,
 				8C002E112A69FB8A00A795D8 /* AppDelegate.swift */,
+				8C28E08A2A6C734200947EA1 /* Model */,
+				8C28E08B2A6C734C00947EA1 /* View */,
+			);
+			path = bachelorarbeit;
+			sourceTree = "<group>";
+		};
+		8C28E08A2A6C734200947EA1 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				8C28E08C2A6C746200947EA1 /* NavigationModel.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		8C28E08B2A6C734C00947EA1 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				8C28E08E2A6DBEEE00947EA1 /* Sidebar */,
 				8C002E132A69FB8A00A795D8 /* ContentView.swift */,
 				8C002E212A69FBB900A795D8 /* APIManager.swift */,
 			);
-			path = bachelorarbeit;
+			path = View;
+			sourceTree = "<group>";
+		};
+		8C28E08E2A6DBEEE00947EA1 /* Sidebar */ = {
+			isa = PBXGroup;
+			children = (
+				8C28E0882A6B689A00947EA1 /* SidebarView.swift */,
+				8C28E08F2A6DBF0300947EA1 /* GenerativeAIButton.swift */,
+			);
+			path = Sidebar;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -142,7 +175,10 @@
 			files = (
 				8C002E222A69FBB900A795D8 /* APIManager.swift in Sources */,
 				8C002E142A69FB8A00A795D8 /* ContentView.swift in Sources */,
+				8C28E08D2A6C746200947EA1 /* NavigationModel.swift in Sources */,
+				8C28E0902A6DBF0300947EA1 /* GenerativeAIButton.swift in Sources */,
 				8C002E122A69FB8A00A795D8 /* AppDelegate.swift in Sources */,
+				8C28E0892A6B689A00947EA1 /* SidebarView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
