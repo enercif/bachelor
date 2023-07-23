@@ -17,8 +17,7 @@ SERVER_PORT = os.getenv("SERVER_PORT")
 def process():
     prompt = request.json.get("prompt")
     name = request.json.get("name")
-    scale = request.json.get("scale")
-    res = requests.post(f"http://{SERVER_IP}:{SERVER_PORT}/imagine", json={"prompt": prompt, "scale": scale})
+    res = requests.post(f"http://{SERVER_IP}:{SERVER_PORT}/imagine", json={"prompt": prompt})
 
     with io.BytesIO(res.content) as zip_file:
         with zipfile.ZipFile(zip_file, "r") as zf:
