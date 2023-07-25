@@ -1,17 +1,32 @@
 import SwiftUI
 
+//TODO: DataModel for List?
+//TODO: Programmatic Selection
+enum Tag: String, Hashable {
+        case ar
+        case gallery
+}
+
+enum NavValue{
+    case ar
+    case gallery
+}
+
 /// NavigationSplitView for App Navigation
 struct SidebarView: View {
-
+    
+    @State var selection: Tag? = .gallery
+    
     var body: some View {
-        NavigationSplitView {
-            List{
-                NavigationLink(value: "Augmented Reality"){
+        NavigationSplitView{
+            List(selection: $selection){
+                NavigationLink(value: NavValue.ar){
                     Label("Augmented Reality", systemImage: "arkit")
-                }
-                NavigationLink(value: "Gallery"){
+                }.tag(Tag.ar)
+                NavigationLink(value: NavValue.gallery){
                     Label("Gallery", systemImage: "photo.on.rectangle.angled")
-                }
+                }.tag(Tag.gallery)
+                
                 GenerativeAIButton()
                 
                 Button{
@@ -27,8 +42,12 @@ struct SidebarView: View {
                         .symbolRenderingMode(.hierarchical)
                 }
             }
-            .navigationDestination(for: String.self) { str in
-                Text("Selected \(str) ")
+            .navigationDestination(for: NavValue.self) { value in
+                if(value == .ar){
+                    AugmentedRealityView()
+                } else {
+                    GalleryView()
+                }
             }
             .navigationTitle("BachelorApp")
             .toolbar {

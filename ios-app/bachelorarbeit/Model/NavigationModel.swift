@@ -1,5 +1,6 @@
 import Foundation
 
+//TODO: Umschreiben um Usable für SideBar zu machen
 struct NavigationItem: Identifiable{
     let id: String = UUID().uuidString
     let label: String
@@ -7,7 +8,6 @@ struct NavigationItem: Identifiable{
     let value: String?
     let action: ()?
 }
-
 
 var items: [NavigationItem] = [
     NavigationItem(label: "Augmented Reality", systemImage: "arkit", value: "Augmented Reality", action: nil),
