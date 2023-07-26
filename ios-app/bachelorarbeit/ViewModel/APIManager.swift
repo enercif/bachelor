@@ -6,6 +6,7 @@ import Foundation
     let processInfoEnv = ProcessInfo.processInfo.environment
     @Published var prompt: String = ""
     @Published var name: String = ""
+    var scale: Int = 20
     var locked: Bool = false
 
     /// Request USDZ from Shap-E Server
@@ -21,7 +22,7 @@ import Foundation
             return
         }
 
-        let parameter:[String: Any] = ["prompt": prompt, "name": "\(name)_shape"]
+        let parameter:[String: Any] = ["prompt": prompt, "name": "\(name)_shape", "scale": scale]
         do {
             urlRequest.httpBody = try JSONSerialization.data(withJSONObject: parameter, options: .prettyPrinted)
         } catch let error {
@@ -31,19 +32,29 @@ import Foundation
         let task = URLSession.shared.dataTask(with: urlRequest) { (data, res, err) in
             if((err) != nil){
                 print("DEBUG: Error with URLSession -> \(String(describing: err))")
+                Task{
+                     await self.unlockProcess()
+                }
                 return
             }
             guard let data = data else {
                 print("DEBUG: Could not retrieve Data")
+                Task{
+                     await self.unlockProcess()
+                }
                 return
             }
             do {
+                //TODO: Write to Documents/ShapE Subdirectory
                 try data.write(to: path)
                 Task{
                      await self.unlockProcess()
                 }
             } catch {
                 print("DEBUG: Error saving usdz: \(error)")
+                Task{
+                     await self.unlockProcess()
+                }
             }
         }
         task.resume()
@@ -74,6 +85,7 @@ import Foundation
     func resetInputs(){
         name = ""
         prompt = ""
+        scale = 20
     }
     
     /// Locks the Process

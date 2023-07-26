@@ -5,7 +5,7 @@ struct GalleryView: View {
     
     var body: some View {
         ScrollView(.vertical){
-            //TODO: Für Favoriten -> UserDefaults mit SanityChecks
+            //TODO: Segemente -> Unterordner
             GallerySection(title: "Favoriten", filter: "fav")
             GallerySection(title: "Generative KI", filter: "shape")
             GallerySection(title: "Photogrammmetrie", filter: "photo")

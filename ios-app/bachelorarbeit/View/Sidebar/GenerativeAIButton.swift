@@ -19,9 +19,14 @@ struct GenerativeAIButton: View {
         .alert("Neue Generative KI", isPresented: $showAlert){
             TextField("Model Name", text: $apiManager.name)
             TextField("Prompt", text: $apiManager.prompt)
-            Button("Senden"){
-                apiManager.getShapE()
-                apiManager.resetInputs()
+            Button("Kreativ"){
+                runShape(10)
+            }
+            Button("Neutral"){
+                runShape(20)
+            }
+            Button("Strikt"){
+                runShape(30)
             }
             Button("Abbrechen", role: .cancel){
                 apiManager.resetInputs()
@@ -35,6 +40,12 @@ struct GenerativeAIButton: View {
         } message: {
             Text("Ein Request läuft bereits")
         }
+    }
+    
+    func runShape(_ scale: Int){
+        apiManager.scale = scale
+        apiManager.getShapE()
+        apiManager.resetInputs()
     }
 }
 
