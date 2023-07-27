@@ -14,14 +14,31 @@ import Foundation
     func getShapE(){
         lockProcess()
         //TODO: Add Errors for: -MacOS Server down, -Windows Server Down
-        let path = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.appendingPathComponent("\(name)_shape.usdz")
+        
+        ///Create path to ShapE directory
+        let path = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("ShapE", isDirectory: true)
+        
+        ///If directory doesnt exist (first boot) create it
+        if(!FileManager.default.fileExists(atPath: path.path)){
+            do {
+                try FileManager.default.createDirectory(at: path, withIntermediateDirectories: true)
+                print("DEBUG: ShapE directory created")
+            } catch {
+                print("DEBUG: Error creating ShapE directory -> \(error.localizedDescription)")
+            }
+        }
+        
+        ///Append model to path
+        let modelPath = path.appendingPathComponent("\(name).usdz")
 
+        ///Create urlRequest
         guard var urlRequest = createURLRequest(path: "shape", method: "POST")
         else {
             print("DEBUG: Error with the URL Rquest")
             return
         }
 
+        ///Add parameters to urlRequest
         let parameter:[String: Any] = ["prompt": prompt, "name": "\(name)_shape", "scale": scale]
         do {
             urlRequest.httpBody = try JSONSerialization.data(withJSONObject: parameter, options: .prettyPrinted)
@@ -29,6 +46,7 @@ import Foundation
             print("DEBUG: Error creating JSON body: \(error)")
         }
 
+        ///API Call
         let task = URLSession.shared.dataTask(with: urlRequest) { (data, res, err) in
             if((err) != nil){
                 print("DEBUG: Error with URLSession -> \(String(describing: err))")
@@ -45,8 +63,7 @@ import Foundation
                 return
             }
             do {
-                //TODO: Write to Documents/ShapE Subdirectory
-                try data.write(to: path)
+                try data.write(to: modelPath)
                 Task{
                      await self.unlockProcess()
                 }

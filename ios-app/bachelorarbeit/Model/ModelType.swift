@@ -1,8 +1,8 @@
-//
-//  Types.swift
-//  bachelorarbeit
-//
-//  Created by Enis Erdem Ciftci on 27.07.23.
-//
-
 import Foundation
+
+enum ModelType: String, Hashable {
+    case shape
+    case photo
+    case imp
+    case fav
+}

@@ -1,6 +1,6 @@
 import Foundation
 
-enum NavTag: String, Hashable {
+enum NavValue: String, Hashable {
         case ar
         case gallery
 }

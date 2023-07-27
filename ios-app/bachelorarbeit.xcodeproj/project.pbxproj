@@ -13,13 +13,16 @@
 		8C002E1B2A69FB8B00A795D8 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C002E1A2A69FB8B00A795D8 /* Preview Assets.xcassets */; };
 		8C002E222A69FBB900A795D8 /* APIManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C002E212A69FBB900A795D8 /* APIManager.swift */; };
 		8C28E0892A6B689A00947EA1 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E0882A6B689A00947EA1 /* SidebarView.swift */; };
-		8C28E08D2A6C746200947EA1 /* NavigationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E08C2A6C746200947EA1 /* NavigationModel.swift */; };
+		8C28E08D2A6C746200947EA1 /* NavValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E08C2A6C746200947EA1 /* NavValue.swift */; };
 		8C28E0902A6DBF0300947EA1 /* GenerativeAIButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E08F2A6DBF0300947EA1 /* GenerativeAIButton.swift */; };
 		8C78C21D2A6E1D8F0065D66B /* AugmentedRealityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C21C2A6E1D8F0065D66B /* AugmentedRealityView.swift */; };
 		8C78C2202A6E206E0065D66B /* ToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C21F2A6E206E0065D66B /* ToolBar.swift */; };
 		8C78C2222A6E20BB0065D66B /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C2212A6E20BB0065D66B /* GalleryView.swift */; };
 		8C78C2262A6E246C0065D66B /* GallerySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C2252A6E246C0065D66B /* GallerySection.swift */; };
 		8C78C2282A6E29B60065D66B /* USDZManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C2272A6E29B60065D66B /* USDZManager.swift */; };
+		8CEA8F642A722C2400268AB8 /* ModelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEA8F632A722C2400268AB8 /* ModelView.swift */; };
+		8CEA8F662A722E8C00268AB8 /* USDZModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEA8F652A722E8C00268AB8 /* USDZModel.swift */; };
+		8CEA8F682A725C3F00268AB8 /* ModelType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEA8F672A725C3F00268AB8 /* ModelType.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,13 +33,16 @@
 		8C002E1A2A69FB8B00A795D8 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		8C002E212A69FBB900A795D8 /* APIManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIManager.swift; sourceTree = "<group>"; };
 		8C28E0882A6B689A00947EA1 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
-		8C28E08C2A6C746200947EA1 /* NavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationModel.swift; sourceTree = "<group>"; };
+		8C28E08C2A6C746200947EA1 /* NavValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavValue.swift; sourceTree = "<group>"; };
 		8C28E08F2A6DBF0300947EA1 /* GenerativeAIButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerativeAIButton.swift; sourceTree = "<group>"; };
 		8C78C21C2A6E1D8F0065D66B /* AugmentedRealityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AugmentedRealityView.swift; sourceTree = "<group>"; };
 		8C78C21F2A6E206E0065D66B /* ToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolBar.swift; sourceTree = "<group>"; };
 		8C78C2212A6E20BB0065D66B /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
 		8C78C2252A6E246C0065D66B /* GallerySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySection.swift; sourceTree = "<group>"; };
 		8C78C2272A6E29B60065D66B /* USDZManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USDZManager.swift; sourceTree = "<group>"; };
+		8CEA8F632A722C2400268AB8 /* ModelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelView.swift; sourceTree = "<group>"; };
+		8CEA8F652A722E8C00268AB8 /* USDZModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USDZModel.swift; sourceTree = "<group>"; };
+		8CEA8F672A725C3F00268AB8 /* ModelType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelType.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,7 +96,9 @@
 		8C28E08A2A6C734200947EA1 /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				8C28E08C2A6C746200947EA1 /* NavigationModel.swift */,
+				8C28E08C2A6C746200947EA1 /* NavValue.swift */,
+				8CEA8F652A722E8C00268AB8 /* USDZModel.swift */,
+				8CEA8F672A725C3F00268AB8 /* ModelType.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -138,6 +146,7 @@
 			children = (
 				8C78C2212A6E20BB0065D66B /* GalleryView.swift */,
 				8C78C2252A6E246C0065D66B /* GallerySection.swift */,
+				8CEA8F632A722C2400268AB8 /* ModelView.swift */,
 			);
 			path = Gallery;
 			sourceTree = "<group>";
@@ -215,9 +224,12 @@
 				8C78C2202A6E206E0065D66B /* ToolBar.swift in Sources */,
 				8C002E222A69FBB900A795D8 /* APIManager.swift in Sources */,
 				8C002E142A69FB8A00A795D8 /* ContentView.swift in Sources */,
-				8C28E08D2A6C746200947EA1 /* NavigationModel.swift in Sources */,
+				8CEA8F682A725C3F00268AB8 /* ModelType.swift in Sources */,
+				8C28E08D2A6C746200947EA1 /* NavValue.swift in Sources */,
 				8C28E0902A6DBF0300947EA1 /* GenerativeAIButton.swift in Sources */,
 				8C78C2282A6E29B60065D66B /* USDZManager.swift in Sources */,
+				8CEA8F662A722E8C00268AB8 /* USDZModel.swift in Sources */,
+				8CEA8F642A722C2400268AB8 /* ModelView.swift in Sources */,
 				8C002E122A69FB8A00A795D8 /* AppDelegate.swift in Sources */,
 				8C78C21D2A6E1D8F0065D66B /* AugmentedRealityView.swift in Sources */,
 				8C28E0892A6B689A00947EA1 /* SidebarView.swift in Sources */,

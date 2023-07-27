@@ -4,8 +4,8 @@ struct GallerySection: View {
     
     @EnvironmentObject var usdzManager: USDZManager
     var title: String
-    var filter: String
-        
+    var type: ModelType
+    
     var body: some View {
         VStack{
             HStack{
@@ -19,7 +19,7 @@ struct GallerySection: View {
             }
             .padding(.horizontal, 60)
             
-            if(usdzManager.availableModels.filter({$0.name.hasSuffix(filter)}).isEmpty){
+            if(usdzManager.getModels(type: type).isEmpty){
                 HStack{
                     Spacer()
                     Text("Noch keine \(title) vorhanden")
@@ -30,33 +30,26 @@ struct GallerySection: View {
             } else{
                 ScrollView(.horizontal){
                     HStack(spacing: 20) {
-                        ForEach(usdzManager.availableModels.filter({$0.name.hasSuffix(filter)})){
-                            //TODO: Struct für USDZ Modelle
-                            Text("\($0.name.replacingOccurrences(of: "_shape", with: ""))")
-                                    .foregroundStyle(.white)
-                                    .font(.title2)
-                                    .frame(width: 200, height: 200)
-                                    .background(.red)
-                                    .cornerRadius(16)
-                                
-                            }
+                        ForEach(usdzManager.getModels(type: type)){
+                            ModelView(usdzModel: $0)
+                             }
                         }
+                    }
+                    .scrollIndicators(.hidden)
+                    .padding(.horizontal, 60)
+                    .padding(.vertical)
                 }
-                .scrollIndicators(.hidden)
-                .padding(.horizontal, 60)
-                .padding(.vertical)
+                
+                Divider()
+                    .padding(.horizontal, 60)
+                    .padding(.bottom, 30)
             }
-            
-            Divider()
-                .padding(.horizontal, 60)
-                .padding(.bottom, 30)
         }
     }
-}
-
-struct GallerySection_Previews: PreviewProvider {
-    static var previews: some View {
-        GallerySection(title: "Title",filter: "shape")
-            .environmentObject(USDZManager())
+    
+    struct GallerySection_Previews: PreviewProvider {
+        static var previews: some View {
+            GallerySection(title: "Title", type: ModelType.shape)
+                .environmentObject(USDZManager())
+        }
     }
-}

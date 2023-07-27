@@ -2,18 +2,15 @@ import SwiftUI
 
 /// NavigationSplitView for App Navigation
 struct SidebarView: View {
-    
-    @State var selection: NavTag? = .gallery
-    
     var body: some View {
         NavigationSplitView{
-            List(selection: $selection){
-                NavigationLink(value: NavTag.ar){
+            List(){
+                NavigationLink(value: NavValue.ar){
                     Label("Augmented Reality", systemImage: "arkit")
-                }.tag(NavTag.ar)
-                NavigationLink(value: NavTag.gallery){
+                }
+                NavigationLink(value: NavValue.gallery){
                     Label("Gallery", systemImage: "photo.on.rectangle.angled")
-                }.tag(NavTag.gallery)
+                }
                 
                 GenerativeAIButton()
                 
@@ -30,7 +27,7 @@ struct SidebarView: View {
                         .symbolRenderingMode(.hierarchical)
                 }
             }
-            .navigationDestination(for: NavTag.self) { value in
+            .navigationDestination(for: NavValue.self) { value in
                 if(value == .ar){
                     AugmentedRealityView()
                 } else {

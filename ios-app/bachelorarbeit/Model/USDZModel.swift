@@ -1,8 +1,12 @@
-//
-//  USDZModel.swift
-//  bachelorarbeit
-//
-//  Created by Enis Erdem Ciftci on 27.07.23.
-//
-
 import Foundation
+import RealityKit
+
+class USDZModel: Identifiable{
+    var entity: Entity
+    var url: URL
+    
+    init(entity: Entity, url: URL) {
+        self.entity = entity
+        self.url = url
+    }
+}

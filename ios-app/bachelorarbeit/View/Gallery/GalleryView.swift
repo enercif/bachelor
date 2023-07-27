@@ -5,11 +5,10 @@ struct GalleryView: View {
     
     var body: some View {
         ScrollView(.vertical){
-            //TODO: Segemente -> Unterordner
-            GallerySection(title: "Favoriten", filter: "fav")
-            GallerySection(title: "Generative KI", filter: "shape")
-            GallerySection(title: "Photogrammmetrie", filter: "photo")
-            GallerySection(title: "Imports", filter: "import")
+            GallerySection(title: "Favoriten", type: ModelType.fav)
+            GallerySection(title: "Generative KI", type: ModelType.shape)
+            GallerySection(title: "Photogrammmetrie", type: ModelType.photo)
+            GallerySection(title: "Imports", type: ModelType.imp)
         }.environmentObject(usdzManager)
     }
 }
