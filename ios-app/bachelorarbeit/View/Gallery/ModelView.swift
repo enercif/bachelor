@@ -1,25 +1,30 @@
 import QuickLookThumbnailing
+import QuickLook
 import SwiftUI
 
-
 struct ModelView: View {
-
+    
     var usdzModel: USDZModel
+    var favView: Bool = false
     @State private var thumbnail: CGImage? = nil
+    @State var qlURL: URL?
     
     var body: some View {
         if thumbnail != nil {
             VStack{
-                Image(self.thumbnail!, scale: (UIScreen.main.scale), label: Text("Preview"))
-                    .overlay(OOVERLAY(),alignment: .topLeading)
+                Button{
+                    qlURL = usdzModel.url
+                } label: {
+                    Image(self.thumbnail!, scale: (UIScreen.main.scale), label: Text("Preview"))
+                        .overlay(favView ? nil : FavButton(usdzModel: usdzModel),alignment: .topLeading)
+                }
+                .cornerRadius(10)
+                .quickLookPreview($qlURL)
                 Text(usdzModel.entity.name)
             }
         } else {
-            Text("Error")
-                .foregroundStyle(.red)
-                .font(.title2)
-                .background(.white)
-                .cornerRadius(16)
+            Image(systemName: "circle.dotted")
+                .cornerRadius(10)
                 .onAppear(perform: generateThumbnail)
         }
     }
@@ -39,16 +44,6 @@ struct ModelView: View {
                     }
                 }
             }
-        }
-    }
-}
-
-struct OOVERLAY: View {
-    var body: some View {
-        Button{
-            
-        } label: {
-            Image(systemName: "heart")
         }
     }
 }

@@ -3,33 +3,35 @@ import SwiftUI
 /// Button in NavigationSplitView for New Generative AI
 struct GenerativeAIButton: View {
     
-    @StateObject var apiManager = APIManager()
+    @EnvironmentObject var backend: BackendManager
     @State private var showAlert: Bool = false
     @State private var showRunning: Bool = false
+    @State var nameInput: String = ""
+    @State var promptInput: String = ""
     
     var body: some View {
         Button{
-            apiManager.locked ? showRunning.toggle() : showAlert.toggle()
+            backend.locked ? showRunning.toggle() : showAlert.toggle()
         } label: {
             Label("Neue Generative KI", systemImage: "plus.square.fill")
                 .symbolRenderingMode(.hierarchical)
         }
-        .environmentObject(apiManager)
         //  Form Alert to start Request
         .alert("Neue Generative KI", isPresented: $showAlert){
-            TextField("Model Name", text: $apiManager.name)
-            TextField("Prompt", text: $apiManager.prompt)
+            TextField("Model Name", text: $nameInput)
+            TextField("Prompt", text: $promptInput)
             Button("Kreativ"){
-                runShape(10)
+                backend.getShapE(name: nameInput, prompt: promptInput, scale: 10)
             }
             Button("Neutral"){
-                runShape(20)
+                backend.getShapE(name: nameInput, prompt: promptInput, scale: 20)
             }
             Button("Strikt"){
-                runShape(30)
+                backend.getShapE(name: nameInput, prompt: promptInput, scale: 30)
             }
             Button("Abbrechen", role: .cancel){
-                apiManager.resetInputs()
+                nameInput = ""
+                promptInput = ""
             }
         } message: {
             Text("Sende einen Request für Shap-E")
@@ -40,12 +42,6 @@ struct GenerativeAIButton: View {
         } message: {
             Text("Ein Request läuft bereits")
         }
-    }
-    
-    func runShape(_ scale: Int){
-        apiManager.scale = scale
-        apiManager.getShapE()
-        apiManager.resetInputs()
     }
 }
 

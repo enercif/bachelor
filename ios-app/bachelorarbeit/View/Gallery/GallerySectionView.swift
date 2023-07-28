@@ -1,10 +1,10 @@
 import SwiftUI
 
-struct GallerySection: View {
-    
-    @EnvironmentObject var usdzManager: USDZManager
+struct GallerySectionView: View {
+    @EnvironmentObject var backend: BackendManager
     var title: String
     var type: ModelType
+    var favSection: Bool = false
     
     var body: some View {
         VStack{
@@ -18,8 +18,7 @@ struct GallerySection: View {
                 }
             }
             .padding(.horizontal, 60)
-            
-            if(usdzManager.getModels(type: type).isEmpty){
+            if(backend.getModels(type: type).isEmpty){
                 HStack{
                     Spacer()
                     Text("Noch keine \(title) vorhanden")
@@ -30,16 +29,15 @@ struct GallerySection: View {
             } else{
                 ScrollView(.horizontal){
                     HStack(spacing: 20) {
-                        ForEach(usdzManager.getModels(type: type)){
-                            ModelView(usdzModel: $0)
-                             }
+                        ForEach(backend.getModels(type: type)){
+                            ModelView(usdzModel: $0, favView: favSection)
+                            }
                         }
                     }
                     .scrollIndicators(.hidden)
                     .padding(.horizontal, 60)
                     .padding(.vertical)
                 }
-                
                 Divider()
                     .padding(.horizontal, 60)
                     .padding(.bottom, 30)
@@ -49,7 +47,7 @@ struct GallerySection: View {
     
     struct GallerySection_Previews: PreviewProvider {
         static var previews: some View {
-            GallerySection(title: "Title", type: ModelType.shape)
-                .environmentObject(USDZManager())
+            GallerySectionView(title: "Title", type: ModelType.shape)
+                .environmentObject(BackendManager())
         }
     }

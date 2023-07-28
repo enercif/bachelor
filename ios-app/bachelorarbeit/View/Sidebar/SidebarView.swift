@@ -2,6 +2,7 @@ import SwiftUI
 
 /// NavigationSplitView for App Navigation
 struct SidebarView: View {
+    @StateObject var backend = BackendManager()
     var body: some View {
         NavigationSplitView{
             List(){
@@ -14,18 +15,15 @@ struct SidebarView: View {
                 
                 GenerativeAIButton()
                 
+                //TODO: Add GuidedCapture Here
                 Button{
                     
                 } label: {
                     Label("Neue Photogrammmetrie", systemImage: "plus.square.fill")
                         .symbolRenderingMode(.hierarchical)
                 }
-                Button{
-                    
-                } label: {
-                    Label("Neuer Import", systemImage: "plus.square.fill")
-                        .symbolRenderingMode(.hierarchical)
-                }
+                
+                ImportButton()
             }
             .navigationDestination(for: NavValue.self) { value in
                 if(value == .ar){
@@ -47,6 +45,7 @@ struct SidebarView: View {
         } detail: {
             GalleryView()
         }
+        .environmentObject(backend)
     }
 }
 

@@ -1,15 +1,13 @@
 import SwiftUI
 
-struct GalleryView: View {
-    @StateObject var usdzManager = USDZManager()
-    
+struct GalleryView: View {    
     var body: some View {
         ScrollView(.vertical){
-            GallerySection(title: "Favoriten", type: ModelType.fav)
-            GallerySection(title: "Generative KI", type: ModelType.shape)
-            GallerySection(title: "Photogrammmetrie", type: ModelType.photo)
-            GallerySection(title: "Imports", type: ModelType.imp)
-        }.environmentObject(usdzManager)
+            GallerySectionView(title: "Favoriten", type: ModelType.fav, favSection: true)
+            GallerySectionView(title: "Generative KI", type: ModelType.shape)
+            GallerySectionView(title: "Photogrammmetrie", type: ModelType.photo)
+            GallerySectionView(title: "Imports", type: ModelType.imp)
+        }
     }
 }
 
