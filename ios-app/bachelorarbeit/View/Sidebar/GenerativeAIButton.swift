@@ -21,7 +21,7 @@ struct GenerativeAIButton: View {
             TextField("Model Name", text: $nameInput)
             TextField("Prompt", text: $promptInput)
             Button("Kreativ"){
-                backend.getShapE(name: nameInput, prompt: promptInput, scale: 10)
+                backend.getShapE(name: nameInput, prompt: promptInput, scale: 15)
             }
             Button("Neutral"){
                 backend.getShapE(name: nameInput, prompt: promptInput, scale: 20)

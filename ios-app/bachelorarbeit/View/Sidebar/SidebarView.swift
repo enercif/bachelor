@@ -3,6 +3,7 @@ import SwiftUI
 /// NavigationSplitView for App Navigation
 struct SidebarView: View {
     @StateObject var backend = BackendManager()
+    @StateObject var collab = CollabManager()
     var body: some View {
         NavigationSplitView{
             List(){
@@ -27,25 +28,19 @@ struct SidebarView: View {
             }
             .navigationDestination(for: NavValue.self) { value in
                 if(value == .ar){
-                    AugmentedRealityView()
+                    ARViewContainer()
+                        .edgesIgnoringSafeArea(.all)
+                        .overlay(ToolBar(),alignment: .bottomTrailing)
                 } else {
                     GalleryView()
                 }
             }
             .navigationTitle("BachelorApp")
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button{
-                        
-                    } label: {
-                        Text("Bearbeiten")
-                    }
-                }
-            }
         } detail: {
             GalleryView()
         }
         .environmentObject(backend)
+        .environmentObject(collab)
     }
 }
 

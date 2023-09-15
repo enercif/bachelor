@@ -17,6 +17,7 @@ import RealityKit
         shapeEModels = getAllFromDocuments(dir: "ShapE")
         photoModels = getAllFromDocuments(dir: "Photogrammmetrie")
         importModels = getAllFromDocuments(dir: "Import")
+        createDir(dir: "Favorit")
     }
 
     //MARK: getShapE
@@ -131,14 +132,14 @@ import RealityKit
     ///  - Parameters:
     ///     - usdz: USDZModel that will get removed from Favourite
     func removeFromFav(usdz: USDZModel){
-        let path = documentsDir.appending(path: "Favourite", directoryHint: .isDirectory).appending(path: "\(usdz.entity.name).usdz")
+        let path = documentsDir.appending(path: "Favorit", directoryHint: .isDirectory).appending(path: "\(usdz.entity.name).usdz")
         do{
             try FileManager.default.removeItem(at: path)
             usdz.isFav = false
             favModels = favModels.filter{$0.entity.name != usdz.entity.name}
-            print("DEBUG: Removed from Favourite")
+            print("DEBUG: Removed from Favorit")
         } catch {
-            print("DEBUG: Error while removing from Facourite")
+            print("DEBUG: Error while removing from Favorit")
         }
     }
     
@@ -147,12 +148,12 @@ import RealityKit
     ///  - Parameters:
     ///     - path: USDZModel that will get added to Favourite
     func moveToFav(usdz: USDZModel){
-        let path = documentsDir.appending(path: "Favourite", directoryHint: .isDirectory).appending(path: "\(usdz.entity.name).usdz")
+        let path = documentsDir.appending(path: "Favorit", directoryHint: .isDirectory).appending(path: "\(usdz.entity.name).usdz")
         do {
             try filemanager.copyItem(at: usdz.url, to: path)
             usdz.isFav = true
             favModels.append(usdz)
-            print("DEBUG: Copyied to Favourite")
+            print("DEBUG: Copyied to Favorit")
         } catch {
             print("DEBUG: Error copying \(usdz.url) to \(path)")
         }
@@ -166,7 +167,7 @@ import RealityKit
     func getAllFromDocuments(dir: String) -> [USDZModel]{
         var modelsArray: [USDZModel] = []
         let path = documentsDir.appendingPathComponent(dir, isDirectory: true)
-        let favPath = documentsDir.appending(path: "Favourite", directoryHint: .isDirectory)
+        let favPath = documentsDir.appending(path: "Favorit", directoryHint: .isDirectory)
         createDir(dir: dir)
         let files = try! filemanager.contentsOfDirectory(atPath: path.path)
         for file in files where file.hasSuffix("usdz") {

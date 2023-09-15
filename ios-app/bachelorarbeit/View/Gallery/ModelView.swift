@@ -4,6 +4,7 @@ import SwiftUI
 
 struct ModelView: View {
     
+    @EnvironmentObject var collab: CollabManager
     var usdzModel: USDZModel
     var favView: Bool = false
     @State private var thumbnail: CGImage? = nil
@@ -13,7 +14,18 @@ struct ModelView: View {
         if thumbnail != nil {
             VStack{
                 Button{
-                    qlURL = usdzModel.url
+                    //TODO: Longpress = QL / Normal press = selectedModel
+                    //qlURL = usdzModel.url
+                    if(collab.selectedEntity == usdzModel.entity){
+                        collab.selectedEntity = nil
+                        print("DEBUG: Unselected \(usdzModel.entity)")
+                    } else {
+                        collab.selectedEntity = usdzModel.entity
+                        print("DEBUG: Selected \(collab.selectedEntity!.name)")
+                        print("DEBUG: Selected \(collab.selectedEntity!.children[0].name)")
+                    }
+                    
+                    
                 } label: {
                     Image(self.thumbnail!, scale: (UIScreen.main.scale), label: Text("Preview"))
                         .overlay(favView ? nil : FavButton(usdzModel: usdzModel),alignment: .topLeading)
@@ -21,6 +33,7 @@ struct ModelView: View {
                 .cornerRadius(10)
                 .quickLookPreview($qlURL)
                 Text(usdzModel.entity.name)
+                    .foregroundColor(collab.selectedEntity == usdzModel.entity ? .green : .black )
             }
         } else {
             Image(systemName: "circle.dotted")

@@ -14,13 +14,14 @@
 		8C28E0892A6B689A00947EA1 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E0882A6B689A00947EA1 /* SidebarView.swift */; };
 		8C28E08D2A6C746200947EA1 /* NavValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E08C2A6C746200947EA1 /* NavValue.swift */; };
 		8C28E0902A6DBF0300947EA1 /* GenerativeAIButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C28E08F2A6DBF0300947EA1 /* GenerativeAIButton.swift */; };
-		8C78C21D2A6E1D8F0065D66B /* AugmentedRealityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C21C2A6E1D8F0065D66B /* AugmentedRealityView.swift */; };
+		8C78C21D2A6E1D8F0065D66B /* ARViewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C21C2A6E1D8F0065D66B /* ARViewContainer.swift */; };
 		8C78C2202A6E206E0065D66B /* ToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C21F2A6E206E0065D66B /* ToolBar.swift */; };
 		8C78C2222A6E20BB0065D66B /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C2212A6E20BB0065D66B /* GalleryView.swift */; };
 		8C78C2262A6E246C0065D66B /* GallerySectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C78C2252A6E246C0065D66B /* GallerySectionView.swift */; };
 		8C965C652A73200700B6B192 /* FavButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C965C642A73200700B6B192 /* FavButton.swift */; };
 		8C965C672A737AA900B6B192 /* ImportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C965C662A737AA800B6B192 /* ImportButton.swift */; };
 		8C965C692A73834D00B6B192 /* BackendManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C965C682A73834D00B6B192 /* BackendManager.swift */; };
+		8CCA03FF2AB44250000A4389 /* CollabManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCA03FE2AB44250000A4389 /* CollabManager.swift */; };
 		8CEA8F642A722C2400268AB8 /* ModelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEA8F632A722C2400268AB8 /* ModelView.swift */; };
 		8CEA8F662A722E8C00268AB8 /* USDZModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEA8F652A722E8C00268AB8 /* USDZModel.swift */; };
 		8CEA8F682A725C3F00268AB8 /* ModelType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEA8F672A725C3F00268AB8 /* ModelType.swift */; };
@@ -35,13 +36,15 @@
 		8C28E0882A6B689A00947EA1 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
 		8C28E08C2A6C746200947EA1 /* NavValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavValue.swift; sourceTree = "<group>"; };
 		8C28E08F2A6DBF0300947EA1 /* GenerativeAIButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerativeAIButton.swift; sourceTree = "<group>"; };
-		8C78C21C2A6E1D8F0065D66B /* AugmentedRealityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AugmentedRealityView.swift; sourceTree = "<group>"; };
+		8C78C21C2A6E1D8F0065D66B /* ARViewContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARViewContainer.swift; sourceTree = "<group>"; };
 		8C78C21F2A6E206E0065D66B /* ToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolBar.swift; sourceTree = "<group>"; };
 		8C78C2212A6E20BB0065D66B /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
 		8C78C2252A6E246C0065D66B /* GallerySectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySectionView.swift; sourceTree = "<group>"; };
 		8C965C642A73200700B6B192 /* FavButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavButton.swift; sourceTree = "<group>"; };
 		8C965C662A737AA800B6B192 /* ImportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportButton.swift; sourceTree = "<group>"; };
 		8C965C682A73834D00B6B192 /* BackendManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendManager.swift; sourceTree = "<group>"; };
+		8CCA03FE2AB44250000A4389 /* CollabManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollabManager.swift; sourceTree = "<group>"; };
+		8CCA04002AB4431B000A4389 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8CEA8F632A722C2400268AB8 /* ModelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelView.swift; sourceTree = "<group>"; };
 		8CEA8F652A722E8C00268AB8 /* USDZModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USDZModel.swift; sourceTree = "<group>"; };
 		8CEA8F672A725C3F00268AB8 /* ModelType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelType.swift; sourceTree = "<group>"; };
@@ -85,6 +88,7 @@
 		8C002E232A69FC6800A795D8 /* bachelorarbeit */ = {
 			isa = PBXGroup;
 			children = (
+				8CCA04002AB4431B000A4389 /* Info.plist */,
 				8C002E192A69FB8B00A795D8 /* Preview */,
 				8C002E172A69FB8B00A795D8 /* Assets.xcassets */,
 				8C002E112A69FB8A00A795D8 /* AppDelegate.swift */,
@@ -129,7 +133,7 @@
 		8C78C21E2A6E20510065D66B /* AugmentedReality */ = {
 			isa = PBXGroup;
 			children = (
-				8C78C21C2A6E1D8F0065D66B /* AugmentedRealityView.swift */,
+				8C78C21C2A6E1D8F0065D66B /* ARViewContainer.swift */,
 				8C78C21F2A6E206E0065D66B /* ToolBar.swift */,
 			);
 			path = AugmentedReality;
@@ -139,6 +143,7 @@
 			isa = PBXGroup;
 			children = (
 				8C965C682A73834D00B6B192 /* BackendManager.swift */,
+				8CCA03FE2AB44250000A4389 /* CollabManager.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -230,11 +235,12 @@
 				8C965C672A737AA900B6B192 /* ImportButton.swift in Sources */,
 				8C28E08D2A6C746200947EA1 /* NavValue.swift in Sources */,
 				8C28E0902A6DBF0300947EA1 /* GenerativeAIButton.swift in Sources */,
+				8CCA03FF2AB44250000A4389 /* CollabManager.swift in Sources */,
 				8CEA8F662A722E8C00268AB8 /* USDZModel.swift in Sources */,
 				8C965C652A73200700B6B192 /* FavButton.swift in Sources */,
 				8CEA8F642A722C2400268AB8 /* ModelView.swift in Sources */,
 				8C002E122A69FB8A00A795D8 /* AppDelegate.swift in Sources */,
-				8C78C21D2A6E1D8F0065D66B /* AugmentedRealityView.swift in Sources */,
+				8C78C21D2A6E1D8F0065D66B /* ARViewContainer.swift in Sources */,
 				8C28E0892A6B689A00947EA1 /* SidebarView.swift in Sources */,
 				8C78C2222A6E20BB0065D66B /* GalleryView.swift in Sources */,
 				8C965C692A73834D00B6B192 /* BackendManager.swift in Sources */,
@@ -370,7 +376,9 @@
 				DEVELOPMENT_TEAM = W2XAP5LUSS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "";
+				INFOPLIST_FILE = bachelorarbeit/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "This App needs to use the Camera for the AR-Experience";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "This Apps needs to connect to other nearby devices for collaboration";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arkit;
@@ -402,7 +410,9 @@
 				DEVELOPMENT_TEAM = W2XAP5LUSS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "";
+				INFOPLIST_FILE = bachelorarbeit/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "This App needs to use the Camera for the AR-Experience";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "This Apps needs to connect to other nearby devices for collaboration";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arkit;

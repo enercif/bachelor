@@ -1,6 +1,9 @@
 import SwiftUI
 
 struct ToolBar: View{
+    
+    @EnvironmentObject var collab: CollabManager
+    
     var body: some View{
         HStack{
             Button{
@@ -12,7 +15,8 @@ struct ToolBar: View{
             .padding(20)
             
             Button{
-                
+                print("DEBUG: Pressed Collab Button")
+                collab.startCollab()
             } label: {
                 Image(systemName: "person.2.wave.2.fill")
             }

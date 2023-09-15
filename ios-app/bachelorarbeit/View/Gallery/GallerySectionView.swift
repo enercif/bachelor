@@ -13,9 +13,6 @@ struct GallerySectionView: View {
                     .font(.title2)
                     .fontWeight(.bold)
                 Spacer()
-                Button("Alle Anzeigen"){
-                    
-                }
             }
             .padding(.horizontal, 60)
             if(backend.getModels(type: type).isEmpty){

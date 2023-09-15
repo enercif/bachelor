@@ -1,5 +1,6 @@
 import Foundation
 import RealityKit
+import ARKit
 
 class USDZModel: Identifiable{
     @Published var isFav: Bool = false
