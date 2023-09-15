@@ -16,11 +16,11 @@ struct ModelView: View {
                 Button{
                     //TODO: Longpress = QL / Normal press = selectedModel
                     //qlURL = usdzModel.url
-                    if(collab.selectedEntity == usdzModel.entity){
+                    if(collab.selectedEntity == usdzModel.modelEntity){
                         collab.selectedEntity = nil
-                        print("DEBUG: Unselected \(usdzModel.entity)")
+                        print("DEBUG: Unselected \(String(describing: usdzModel.modelEntity))")
                     } else {
-                        collab.selectedEntity = usdzModel.entity
+                        collab.selectedEntity = usdzModel.modelEntity
                         print("DEBUG: Selected \(collab.selectedEntity!.name)")
                         print("DEBUG: Selected \(collab.selectedEntity!.children[0].name)")
                     }
@@ -33,7 +33,7 @@ struct ModelView: View {
                 .cornerRadius(10)
                 .quickLookPreview($qlURL)
                 Text(usdzModel.entity.name)
-                    .foregroundColor(collab.selectedEntity == usdzModel.entity ? .green : .black )
+                    .foregroundColor(collab.selectedEntity == usdzModel.modelEntity && usdzModel.modelEntity != nil ? .green : .black )
             }
         } else {
             Image(systemName: "circle.dotted")

@@ -10,8 +10,7 @@ class CollabManager: NSObject, ObservableObject {
     private let session: MCSession
     @Published var connectedPeers: [MCPeerID] = []
     @Published var arView: ARView
-    
-    @Published var selectedEntity: Entity?
+    @Published var selectedEntity: ModelEntity?
     
     override init(){
         session = MCSession(peer: myPeerID, securityIdentity: nil, encryptionPreference: .required)
@@ -72,8 +71,7 @@ class CollabManager: NSObject, ObservableObject {
                 #if !targetEnvironment(simulator)
                 let tempEntity = entity.clone(recursive: true)
                 tempEntity.generateCollisionShapes(recursive: true)
-                //let tryEntity = tempEntity as? Entity & HasCollision
-                //arView.installGestures([.all], for: tryEntity!)
+                arView.installGestures([.all], for: tempEntity)
                 let anchorEntity = AnchorEntity(world: firstResult.worldTransform)
                 anchorEntity.addChild(tempEntity)
                 anchorEntity.name = "ANCHOR_NAME"
