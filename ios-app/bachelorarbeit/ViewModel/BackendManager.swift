@@ -11,81 +11,15 @@ import RealityKit
     @Published var photoModels: [USDZModel] = []
     @Published var importModels: [USDZModel] = []
     @Published var favModels: [USDZModel] = []
-    var locked: Bool = false
+    
+    @Published var lockedPG : Bool = false
+    var lockedGenAI: Bool = false
     
     init(){
         shapeEModels = getAllFromDocuments(dir: "ShapE")
         photoModels = getAllFromDocuments(dir: "Photogrammmetrie")
         importModels = getAllFromDocuments(dir: "Import")
         createDir(dir: "Favorit")
-    }
-
-    //MARK: getShapE
-    /// Request USDZ from Shap-E Server
-    /// - Parameters:
-    ///     - name: Name that the Model should have
-    ///     - prompt: Prompt that describes the Model
-    ///     - scale: Guidance Scale for ShapE
-    /// - Returns: USDZ Model
-    func getShapE(name: String, prompt: String, scale: Int){
-        lockProcess()
-        //TODO: Add Errors for: -MacOS Server down, -Windows Server Down
-        
-        ///Create path to ShapE directory
-        let modelPath = documentsDir.appendingPathComponent("ShapE", isDirectory: true).appendingPathComponent("\(name).usdz")
-
-        ///Create urlRequest
-        guard var urlRequest = createURLRequest(path: "shape", method: "POST")
-        else {
-            print("DEBUG: Error with the URL Rquest")
-            return
-        }
-
-        ///Add parameters to urlRequest
-        let parameter:[String: Any] = ["prompt": prompt, "name": "\(name)_shape", "scale": scale]
-        do {
-            urlRequest.httpBody = try JSONSerialization.data(withJSONObject: parameter, options: .prettyPrinted)
-        } catch let error {
-            print("DEBUG: Error creating JSON body: \(error)")
-        }
-
-        ///API Call
-        let task = URLSession.shared.dataTask(with: urlRequest) { (data, res, err) in
-            if(err != nil){
-                print("DEBUG: Error with URLSession -> \(String(describing: err))")
-                Task{ await self.unlockProcess() }
-                return
-            }
-            guard let data = data else {
-                print("DEBUG: Could not retrieve Data")
-                Task{ await self.unlockProcess() }
-                return
-            }
-            do {
-                try data.write(to: modelPath)
-                Task{
-                    await self.appendToShape(path:modelPath, name:name)
-                }
-                
-            } catch {
-                print("DEBUG: Error saving usdz: \(error)")
-            }
-            Task{ await self.unlockProcess() }
-        }
-        task.resume()
-    }
-    
-    //MARK: appendToShape
-    ///Adds entity to ShapeE-Array
-    /// - Parameters:
-    ///     - path: URL where the entity is
-    ///     - name: Name of the entity
-    func appendToShape(path: URL, name: String){
-        if let entity = try? Entity.load(contentsOf: path){
-            entity.name = name
-            let usdzModel = USDZModel(entity: entity, url: path)
-            shapeEModels.append(usdzModel)
-        }
     }
     
     //MARK: appendToImport
@@ -123,7 +57,6 @@ import RealityKit
         }
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = "\(method)"
-        urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
         return urlRequest
     }
     
@@ -214,14 +147,5 @@ import RealityKit
             case .shape:
                 return shapeEModels
         }
-    }
-    
-    /// Locks the Process
-    func lockProcess(){
-        locked = true
-    }
-    /// Unlocks the Process
-    func unlockProcess(){
-        locked = false
     }
 }

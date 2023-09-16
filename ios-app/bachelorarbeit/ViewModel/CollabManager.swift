@@ -3,7 +3,7 @@ import RealityKit
 import ARKit
 
 class CollabManager: NSObject, ObservableObject {
-    private let serviceType = "bachdigeng"
+    private let serviceType = "ar-bachdigeng"
     private let myPeerID = MCPeerID(displayName: UIDevice.current.name)
     private let serviceAdvertiser: MCNearbyServiceAdvertiser
     private let serviceBrowser: MCNearbyServiceBrowser

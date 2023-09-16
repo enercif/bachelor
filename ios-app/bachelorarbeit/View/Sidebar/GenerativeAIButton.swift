@@ -11,7 +11,7 @@ struct GenerativeAIButton: View {
     
     var body: some View {
         Button{
-            backend.locked ? showRunning.toggle() : showAlert.toggle()
+            backend.lockedGenAI ? showRunning.toggle() : showAlert.toggle()
         } label: {
             Label("Neue Generative KI", systemImage: "plus.square.fill")
                 .symbolRenderingMode(.hierarchical)
@@ -22,16 +22,18 @@ struct GenerativeAIButton: View {
             TextField("Prompt", text: $promptInput)
             Button("Kreativ"){
                 backend.getShapE(name: nameInput, prompt: promptInput, scale: 15)
+                resetInputs()
             }
             Button("Neutral"){
                 backend.getShapE(name: nameInput, prompt: promptInput, scale: 20)
+                resetInputs()
             }
             Button("Strikt"){
                 backend.getShapE(name: nameInput, prompt: promptInput, scale: 30)
+                resetInputs()
             }
             Button("Abbrechen", role: .cancel){
-                nameInput = ""
-                promptInput = ""
+                resetInputs()
             }
         } message: {
             Text("Sende einen Request für Shap-E")
@@ -42,6 +44,11 @@ struct GenerativeAIButton: View {
         } message: {
             Text("Ein Request läuft bereits")
         }
+    }
+    
+    func resetInputs(){
+        nameInput = ""
+        promptInput = ""
     }
 }
 

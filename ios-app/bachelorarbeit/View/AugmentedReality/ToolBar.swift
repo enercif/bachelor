@@ -7,14 +7,6 @@ struct ToolBar: View{
     var body: some View{
         HStack{
             Button{
-                
-            } label: {
-                Image(systemName: "plus")
-            }
-            .font(.largeTitle)
-            .padding(20)
-            
-            Button{
                 print("DEBUG: Pressed Collab Button")
                 collab.startCollab()
             } label: {

@@ -5,7 +5,7 @@ struct SidebarView: View {
     @StateObject var backend = BackendManager()
     @StateObject var collab = CollabManager()
     var body: some View {
-        NavigationSplitView{
+        NavigationSplitView(){
             List(){
                 NavigationLink(value: NavValue.ar){
                     Label("Augmented Reality", systemImage: "arkit")
@@ -16,10 +16,7 @@ struct SidebarView: View {
                 
                 GenerativeAIButton()
                 
-                //TODO: Add GuidedCapture Here
-                Button{
-                    
-                } label: {
+                NavigationLink(value: NavValue.pg){
                     Label("Neue Photogrammmetrie", systemImage: "plus.square.fill")
                         .symbolRenderingMode(.hierarchical)
                 }
@@ -31,8 +28,11 @@ struct SidebarView: View {
                     ARViewContainer()
                         .edgesIgnoringSafeArea(.all)
                         .overlay(ToolBar(),alignment: .bottomTrailing)
-                } else {
+                } else if (value == .gallery) {
                     GalleryView()
+                } else if (value == .pg){
+                    GuidedCapture()
+                        .environmentObject(backend)
                 }
             }
             .navigationTitle("BachelorApp")
