@@ -6,7 +6,7 @@ from shap_e.util.notebooks import decode_latent_mesh
 import os
 
 
-def imagine(prompt):
+def imagine(prompt, scale):
     # Load Models
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     xm = load_model('transmitter', device=device)
@@ -18,7 +18,7 @@ def imagine(prompt):
         batch_size=1,
         model=model,
         diffusion=diffusion,
-        guidance_scale=20,
+        guidance_scale=scale,
         model_kwargs=dict(texts=[prompt]),
         progress=True,
         clip_denoised=True,
@@ -38,3 +38,6 @@ def imagine(prompt):
 
     # Blender
     os.system("blender -b --python blenderConverter.py")
+
+
+imagine("a red car", 20)
