@@ -1,15 +1,18 @@
 import Foundation
+import RealityKit
 import Zip
 
 extension BackendManager {
     
     //MARK: zipData
+    /// Compressen Directory
+    /// - Parameters:
+    ///     - url: Path to Directoy
     func zipData(url: URL){
         do {
             let zipFilePath = documentsDir.appendingPathComponent("archive.zip")
             try Zip.zipFiles(paths: [url], zipFilePath: zipFilePath, password: nil, progress: { (progress) -> () in
             })
-            
             print("DEBUG: ZIP successfull")
         }
         catch {
@@ -18,10 +21,15 @@ extension BackendManager {
     }
     
     //MARK: getPG
-    func getPG(){
+    /// Request USDZ from Photogrammetry-API
+    /// - Parameters:
+    ///     - name: Name that the Model should have
+    /// - Returns: USDZ Model
+    func getPG(name: String){
         
         lockedPG = true
         
+        let modelPath = documentsDir.appendingPathComponent("Photogrammmetrie", isDirectory: true).appendingPathComponent("\(name).usdz")
         let zipFilePath = documentsDir.appendingPathComponent("archive.zip")
         
         ///Create urlRequest
@@ -44,11 +52,9 @@ extension BackendManager {
         ///Create HTTP-Body
         var body = Data()
         
-        let modelName = "IhrModellName"
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"modelName\"\r\n\r\n".data(using: .utf8)!)
-        body.append("\(modelName)\r\n".data(using: .utf8)!)
-        
+        body.append("\(name)_pg\r\n".data(using: .utf8)!)
         
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"zipfile\"; filename=\"archive.zip\"\r\n".data(using: .utf8)!)
@@ -62,33 +68,45 @@ extension BackendManager {
         let task = URLSession.shared.dataTask(with: urlRequest) { (data, res, err) in
             if(err != nil){
                 print("DEBUG: Error with URLSession -> \(String(describing: err))")
-                //Task{ await self.unlockProcess() }
-                self.lockedPG = false
+                self.unlockProcessPG()
                 return
             }
-            
-            print("DEBUG: Inside URLSession")
-            
             guard let data = data else {
                 print("DEBUG: Could not retrieve Data")
-                //Task{ await self.unlockProcess() }
                 self.lockedPG = false
                 return
             }
             do {
-                //try data.write(to: modelPath)
-                print("DEBUG: Data gotten: \(res) / \(data)")
-                Task{
-                    //await self.appendToShape(path:modelPath, name:name)
-                }
-                self.lockedPG = false
+                try data.write(to: modelPath)
+                Task{ self.appendToPG(path:modelPath, name:name) }
             } catch {
                 print("DEBUG: Error saving usdz: \(error)")
-                self.lockedPG = false
             }
-            //Task{ await self.unlockProcess() }
+            self.unlockProcessPG()
         }
         task.resume()
+        
+        do {
+            try FileManager.default.removeItem(at: zipFilePath)
+            print("DEBUG: Removed ZIP-File")
+        } catch {
+            print("DEBUG: Error deleting dir -> \(error)")
+        }
+    }
+    
+    
+    //MARK: appendToPG
+    ///Adds entity to Photogrammetry-Array
+    /// - Parameters:
+    ///     - path: URL where the entity is
+    ///     - name: Name of the entity
+    func appendToPG(path: URL, name: String){
+        print("DEBUG: Appending PG")
+        if let entity = try? Entity.load(contentsOf: path){
+            entity.name = name
+            let usdzModel = USDZModel(entity: entity, url: path)
+            photoModels.append(usdzModel)
+        }
     }
     
     

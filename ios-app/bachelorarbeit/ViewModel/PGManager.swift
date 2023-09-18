@@ -4,19 +4,10 @@ import SwiftUI
 
 @MainActor
 class PGManager: ObservableObject{
-    @Published var session: ObjectCaptureSession?
+    @Published var session: ObjectCaptureSession? = nil
     @Published var iteration: Int = 1
-    var config: ObjectCaptureSession.Configuration?
+    var config: ObjectCaptureSession.Configuration? = nil
     var picturesDir: URL!
-    
-    init(){
-        deleteInput()
-        session = ObjectCaptureSession()
-        config = ObjectCaptureSession.Configuration()
-        config!.isOverCaptureEnabled = true
-        picturesDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appending(path: "Input/", directoryHint: .isDirectory)
-        session!.start(imagesDirectory: picturesDir, configuration: config!)
-    }
     
     func startNewSession(){
         deleteInput()

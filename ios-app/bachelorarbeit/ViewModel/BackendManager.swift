@@ -55,7 +55,7 @@ import RealityKit
             print("DEBUG: Invalid URL")
             return nil
         }
-        var urlRequest = URLRequest(url: url)
+        var urlRequest = URLRequest(url: url, timeoutInterval: 360)
         urlRequest.httpMethod = "\(method)"
         return urlRequest
     }

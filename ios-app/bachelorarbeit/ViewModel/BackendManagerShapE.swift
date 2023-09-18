@@ -4,7 +4,7 @@ import RealityKit
 extension BackendManager {
     
     //MARK: getShapE
-    /// Request USDZ from Shap-E Server
+    /// Request USDZ from ShapE-API
     /// - Parameters:
     ///     - name: Name that the Model should have
     ///     - prompt: Prompt that describes the Model

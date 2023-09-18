@@ -27,9 +27,13 @@ struct SidebarView: View {
                 if(value == .ar){
                     ARViewContainer()
                         .edgesIgnoringSafeArea(.all)
-                        .overlay(ToolBar(),alignment: .bottomTrailing)
+                        .overlay(ToolBar().environmentObject(collab),alignment: .bottomTrailing)
+                        .environmentObject(collab)
+
                 } else if (value == .gallery) {
                     GalleryView()
+                        .environmentObject(backend)
+                        .environmentObject(collab)
                 } else if (value == .pg){
                     GuidedCapture()
                         .environmentObject(backend)
@@ -38,17 +42,10 @@ struct SidebarView: View {
             .navigationTitle("BachelorApp")
         } detail: {
             GalleryView()
+                .environmentObject(backend)
         }
         .environmentObject(backend)
         .environmentObject(collab)
-    }
-}
-
-
-
-struct SidebarView_Previews: PreviewProvider {
-    static var previews: some View {
-        SidebarView()
     }
 }
 

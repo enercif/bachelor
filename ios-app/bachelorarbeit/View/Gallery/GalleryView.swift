@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct GalleryView: View {    
+struct GalleryView: View {
     var body: some View {
         ScrollView(.vertical){
             GallerySectionView(title: "Favoriten", type: ModelType.fav, favSection: true)
