@@ -54,7 +54,7 @@ extension BackendManager {
         
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"modelName\"\r\n\r\n".data(using: .utf8)!)
-        body.append("\(name)_pg\r\n".data(using: .utf8)!)
+        body.append("\(name)\r\n".data(using: .utf8)!)
         
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"zipfile\"; filename=\"archive.zip\"\r\n".data(using: .utf8)!)

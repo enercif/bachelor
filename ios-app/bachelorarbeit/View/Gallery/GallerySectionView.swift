@@ -2,7 +2,7 @@ import SwiftUI
 
 struct GallerySectionView: View {
     @EnvironmentObject var backend: BackendManager
-    @EnvironmentObject var collab: CollabManager
+    //@EnvironmentObject var collab: CollabManager
     var title: String
     var type: ModelType
     var favSection: Bool = false

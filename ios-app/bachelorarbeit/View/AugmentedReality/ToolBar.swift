@@ -2,15 +2,18 @@ import SwiftUI
 
 struct ToolBar: View{
     
-    @EnvironmentObject var collab: CollabManager
+    //@EnvironmentObject var collab: CollabManager
+    @EnvironmentObject var backend: BackendManager
     
     var body: some View{
         HStack{
             Button{
                 print("DEBUG: Pressed Collab Button")
-                collab.startCollab()
+                backend.online ? backend.stopCollab() : backend.startCollab()
+                
             } label: {
                 Image(systemName: "person.2.wave.2.fill")
+                    .foregroundStyle(backend.online ? backend.session.connectedPeers.isEmpty ? .orange : .green : .blue)
             }
             .font(.largeTitle)
             .padding(20)

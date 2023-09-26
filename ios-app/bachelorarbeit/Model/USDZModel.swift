@@ -19,6 +19,8 @@ class USDZModel: Identifiable{
             .sink(receiveCompletion: { loadCompletion in
             }, receiveValue: { modelEntity in
                 self.modelEntity = modelEntity
+                modelEntity.name = entity.name
+                print("DEBUG: ModelEntityName -> \(modelEntity.name)")
             })
     }
 }

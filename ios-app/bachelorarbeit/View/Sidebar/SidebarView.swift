@@ -3,7 +3,7 @@ import SwiftUI
 /// NavigationSplitView for App Navigation
 struct SidebarView: View {
     @StateObject var backend = BackendManager()
-    @StateObject var collab = CollabManager()
+    //@StateObject var collab = CollabManager()
     var body: some View {
         NavigationSplitView(){
             List(){
@@ -27,13 +27,13 @@ struct SidebarView: View {
                 if(value == .ar){
                     ARViewContainer()
                         .edgesIgnoringSafeArea(.all)
-                        .overlay(ToolBar().environmentObject(collab),alignment: .bottomTrailing)
-                        .environmentObject(collab)
+                        .overlay(ToolBar().environmentObject(backend),alignment: .bottomTrailing)
+                        //.environmentObject(collab)
 
                 } else if (value == .gallery) {
                     GalleryView()
                         .environmentObject(backend)
-                        .environmentObject(collab)
+                        //.environmentObject(collab)
                 } else if (value == .pg){
                     GuidedCapture()
                         .environmentObject(backend)
@@ -45,7 +45,7 @@ struct SidebarView: View {
                 .environmentObject(backend)
         }
         .environmentObject(backend)
-        .environmentObject(collab)
+        //.environmentObject(collab)
     }
 }
 

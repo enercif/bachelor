@@ -26,7 +26,7 @@ extension BackendManager {
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         ///Add parameters to urlRequest
-        let parameter:[String: Any] = ["prompt": prompt, "name": "\(name)_shape", "scale": scale]
+        let parameter:[String: Any] = ["prompt": prompt, "name": "\(name)", "scale": scale]
         do {
             urlRequest.httpBody = try JSONSerialization.data(withJSONObject: parameter, options: .prettyPrinted)
         } catch let error {

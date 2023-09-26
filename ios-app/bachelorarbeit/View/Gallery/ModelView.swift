@@ -4,7 +4,8 @@ import SwiftUI
 
 struct ModelView: View {
     
-    @EnvironmentObject var collab: CollabManager
+    //@EnvironmentObject var collab: CollabManager
+    @EnvironmentObject var backend: BackendManager
     var usdzModel: USDZModel
     var favView: Bool = false
     @State private var thumbnail: CGImage? = nil
@@ -14,26 +15,26 @@ struct ModelView: View {
         if thumbnail != nil {
             VStack{
                 Button{
-                    //TODO: Longpress = QL / Normal press = selectedModel
-                    //qlURL = usdzModel.url
-                    if(collab.selectedEntity == usdzModel.modelEntity){
-                        collab.selectedEntity = nil
-                        print("DEBUG: Unselected \(String(describing: usdzModel.modelEntity))")
-                    } else {
-                        collab.selectedEntity = usdzModel.modelEntity
-                        print("DEBUG: Selected \(collab.selectedEntity!.name)")
-                        print("DEBUG: Selected \(collab.selectedEntity!.children[0].name)")
-                    }
-                    
-                    
                 } label: {
                     Image(self.thumbnail!, scale: (UIScreen.main.scale), label: Text("Preview"))
                         .overlay(favView ? nil : FavButton(usdzModel: usdzModel),alignment: .topLeading)
                 }
+                .simultaneousGesture(LongPressGesture().onEnded{ _ in
+                    qlURL = usdzModel.url
+                })
+                .simultaneousGesture(TapGesture().onEnded{ _ in
+                    if(backend.selectedEntity == usdzModel.modelEntity){
+                        backend.selectedEntity = nil
+                        print("DEBUG: Unselected \(String(describing: usdzModel.modelEntity))")
+                    } else {
+                        backend.selectedEntity = usdzModel.modelEntity
+                        print("DEBUG: Selected \(backend.selectedEntity!.name)")
+                    }
+                })
                 .cornerRadius(10)
                 .quickLookPreview($qlURL)
                 Text(usdzModel.entity.name)
-                    .foregroundColor(collab.selectedEntity == usdzModel.modelEntity && usdzModel.modelEntity != nil ? .green : .black )
+                    .foregroundColor(backend.selectedEntity == usdzModel.modelEntity && usdzModel.modelEntity != nil ? .green : .black )
             }
         } else {
             Image(systemName: "circle.dotted")
