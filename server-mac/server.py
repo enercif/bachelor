@@ -61,5 +61,18 @@ def pg():
         return str(e)
 
 
+@app.route("/want<name>", methods=["GET"])
+def want(name):
+    try:
+        return send_file(
+            f"Models/{name}.usdz",
+            as_attachment=True,
+            download_name=f"{name}.usdz"
+        )
+    except Exception as e:
+        return str(e)
+
+
+
 if __name__ == "__main__":
-    app.run()
+    app.run(threaded=True)
