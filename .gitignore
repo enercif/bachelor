@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+*.iml
+.env
+__pycache__/
+*.egg-info/
+
+# Xcode
+xcuserdata/
+
+# Laufzeitdaten der Server
+dispatch/
+server-mac/Photogrammmetrie/Input/
+server-shape/shap_e_model_cache/
+server-shape/*.obj
+server-shape/*.png

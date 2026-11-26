@@ -1,6 +1,0 @@
-.idea
-shap_e_model_cache
-shap_e.egg-info
-dispatch
-*.obj
-__pycache__
